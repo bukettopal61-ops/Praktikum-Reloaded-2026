@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informationen / Sparkasse PF CW</title>
+
+<link rel="icon" type="image/png" href="../bilder/logo_titel.webp">
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* NAVIGATION */
+
+nav {
+    background-color: red;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background-color: white;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a.active::after {
+    width: 100%;
+}
+
+.logo img {
+    height: 150px;
+}
+
+/* HERO */
+
+.hero {
+    height: 450px;
+    background: linear-gradient(rgba(0,0,0,0.4),
+    rgba(0,0,0,0.4)),
+    url('https://www.sparkasse-pforzheim-calw.de/de/home/toolbar/kontakt/_jcr_content/opener/openerref.epimgref.jpg/1528337453800.jpg')
+    center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 50px;
+    color: white;
+}
+
+.hero-text {
+    background: rgba(0,0,0,0.45);
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+/* SECTION */
+
+.section {
+    background: white;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.section h2 {
+    color: #d60000;
+}
+
+/* FACT BOXES */
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.box {
+    background: #fafafa;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid #eee;
+}
+
+.box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.box-icon{
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.black-text{
+    color: black;
+    font-weight: bold;
+}
+
+/* BUTTON */
+
+.btn-red {
+    background: #d60000;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.btn-red:hover {
+    background: darkred;
+}
+
+/* SPLIT */
+
+.split {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.split img {
+    width: 450px;
+    border-radius: 12px;
+}
+
+/* RED SECTION */
+
+.red-box {
+    background: #d60000;
+    color: white;
+}
+
+.red-box h2 {
+    color: white;
+}
+
+/* FOOTER */
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px){
+
+    .split {
+        flex-direction: column;
+    }
+
+    .split img {
+        width: 100%;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav ul {
+        margin-top: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav>
+
+    <div class="logo">
+        <img src="../bilder/logo_weiss.svg" alt="Logo">
+    </div>
+
+    <ul>
+        <li><a href="./Praktikum_HP.html">Start / Praktikum</a></li>
+        <li><a href="./Info.html" class="active">Informationen</a></li>
+        <li><a href="./Info2.html">Weitere Infos</a></li>
+        <li><a href="./Quiz.html">Quiz</a></li>
+    </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <div class="hero-text">
+
+        <h1>Eine der größten Sparkassen in Baden-Württemberg</h1>
+
+        <p>
+            Die Sparkasse Pforzheim Calw gehört zu den
+            größten Sparkassen Deutschlands und steht
+            seit über 190 Jahren für Sicherheit,
+            Regionalität und Vertrauen.
+        </p>
+
+        <a href="./Info2.html" class="btn-red">
+            Weitere Informationen →
+        </a>
+
+    </div>
+
+</div>
+
+<!-- MARKTFÜHRERSCHAFT -->
+
+<div class="section">
+
+    <h2>Marktführerschaft & Identität</h2>
+
+    <p>
+        Die Sparkasse Pforzheim Calw ist nicht nur ein
+        Finanzinstitut, sondern der wirtschaftliche Motor
+        der Region. Mit einer Bilanzsumme, die sie in die
+        Top 10 der deutschen Sparkassen hebt und als
+        Nummer 1 in Baden-Württemberg bietet sie
+        Sicherheit und Stabilität seit über 190 Jahren.
+    </p>
+
+    <div class="facts">
+
+        <div class="box">
+            <div class="box-icon">🏆</div>
+            <div class="black-text">
+                Größte Sparkasse in BW
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">👥</div>
+            <div class="black-text">
+                Über 330.000 Kunden
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">📈</div>
+            <div class="black-text">
+                Top 10 deutschlandweit
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-icon">📍</div>
+            <div class="black-text">
+                Regionale Entscheidungskompetenz
+            </div>
+        </div>
+
+    </div>
+
+
+
+</div>
+
+<!-- FILIALNETZ -->
+
+<div class="section split">
+
+    <div>
+
+        <h2>Das Filialnetz & Erreichbarkeit</h2>
+
+        <p>
+            Trotz Digitalisierung setzt die Sparkasse auf
+            physische Präsenz. Über 80 Filialen bilden
+            ein dichtes Netz im Enzkreis, Pforzheim
+            und Calw.
+        </p>
+
+        <ul>
+            <li>✔ 80+ Standorte</li>
+            <li>✔ Beratung von 8-20 Uhr</li>
+            <li>✔ 169 regionale Geldautomaten</li>
+            <li>✔ 25.000 Automaten bundesweit</li>
+        </ul>
+
+    </div>
+
+    <div>
+        <img src="../bilder/turm.jpg" alt="Filiale">
+    </div>
+
+</div>
+
+<!-- CSR -->
+
+<div class="section red-box">
+
+    <h2>Soziale Verantwortung (CSR)</h2>
+
+    <p>
+        Als gemeinwohlorientiertes Unternehmen
+        fließt der Erfolg zurück in die Gesellschaft.
+        Über 700 Vereine und soziale Projekte
+        werden jährlich unterstützt.
+    </p>
+
+
+    
+
+
+    <div class="facts">
+
+    <div class="box">
+        <div class="box-icon">🤝</div>
+        <div class="black-text">
+            700+ Förderprojekte
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-icon">🎓</div>
+        <div class="black-text">
+            5 eigene Stiftungen
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-icon">🌱</div>
+        <div class="black-text">
+            Fokus auf Jugend, Kultur & Umwelt
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+<!-- KARRIERE -->
+
+<div class="section">
+
+    <h2>Karriere & Ausbildung</h2>
+
+    <p>
+        Mit fast 1.900 Mitarbeitern ist die Sparkasse
+        ein wichtiger Arbeitgeber der Region.
+        Besonders stolz ist das Haus auf seine
+        130 Auszubildenden.
+    </p>
+
+    <div class="facts">
+
+    <div class="box">
+        <div class="box-icon">👨‍💼</div>
+        <div class="black-text">
+            1.900 Mitarbeiter
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-icon">🎓</div>
+        <div class="black-text">
+            130 Auszubildende
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-icon">📚</div>
+        <div class="black-text">
+            Hohe Übernahmequoten
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+<!-- BUTTON -->
+
+<div class="section" style="text-align:center;">
+
+    <h2>Weitere Informationen entdecken</h2>
+
+    <p>
+        Erfahre mehr über Immobilien,
+        interne Systeme, Datenschutz,
+        Zahlungsverkehr und Sparkassen-Apps.
+    </p>
+
+    <a href="./Info2.html" class="btn-red">
+        Zur nächsten Seite →
+    </a>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Sparkasse Pforzheim Calw |
+        Praktikanten Projekt
+    </p>
+
+</footer>
+
+</body>
+</html>

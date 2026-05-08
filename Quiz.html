@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz / Sparkasse PF CW</title>
+<link rel="icon" type="image/png" href="../bilder/logo_titel.webp">
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* NAV */
+nav {
+    background-color: #d60000;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background-color: white;
+    transition: 0.3s;
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+.logo img {
+    height: 150px;
+}
+
+/* QUIZ BOX */
+.quiz-box {
+    background: white;
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* FRAGEN BOXEN */
+.frage {
+    margin-bottom: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #fafafa;
+    border: 1px solid #eee;
+    transition: 0.3s;
+}
+
+.frage:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+/* MARKIERUNG */
+.richtig {
+    background-color: #d4edda;
+    border-left: 6px solid green;
+}
+
+.falsch {
+    background-color: #f8d7da;
+    border-left: 6px solid red;
+}
+
+/* BUTTONS */
+button {
+    background: #d60000;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    margin-top: 20px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+button:hover {
+    background: darkred;
+}
+
+/* ERGEBNIS */
+#ergebnis {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+</style>
+
+
+<script>
+
+function auswerten() {
+
+    let punkte = 0;
+    let fehler = 0;
+
+    let q1 = document.querySelector('input[name="q1"]:checked');
+    let q2 = document.querySelector('input[name="q2"]:checked');
+    let q3 = document.querySelector('input[name="q3"]:checked');
+    let q4 = document.querySelector('input[name="q4"]:checked');
+    let q5 = document.querySelector('input[name="q5"]:checked');
+    let q6 = document.querySelector('input[name="q6"]:checked');
+    let q7 = document.querySelector('input[name="q7"]:checked');
+    let q8 = document.querySelector('input[name="q8"]:checked');
+    let q9 = document.querySelector('input[name="q9"]:checked');
+    let q10 = document.querySelector('input[name="q10"]:checked');
+    let q11 = document.querySelector('input[name="q11"]:checked');
+    let q12 = document.querySelector('input[name="q12"]:checked');
+    let q13 = document.querySelector('input[name="q13"]:checked');
+    let q14 = document.querySelector('input[name="q14"]:checked');
+    let q15 = document.querySelector('input[name="q15"]:checked');
+    let q16 = document.querySelector('input[name="q16"]:checked');
+    let q17 = document.querySelector('input[name="q17"]:checked');
+    let q18 = document.querySelector('input[name="q18"]:checked');
+
+
+
+    let frage1 = document.getElementById("frage1");
+    let frage2 = document.getElementById("frage2");
+    let frage3 = document.getElementById("frage3");
+    let frage4 = document.getElementById("frage4");
+    let frage5 = document.getElementById("frage5");
+    let frage6 = document.getElementById("frage6");
+    let frage7 = document.getElementById("frage7");
+    let frage8 = document.getElementById("frage8");
+    let frage9 = document.getElementById("frage9");
+    let frage10 = document.getElementById("frage10");
+    let frage11 = document.getElementById("frage11");
+    let frage12 = document.getElementById("frage12");
+    let frage13 = document.getElementById("frage13");
+    let frage14 = document.getElementById("frage14");
+    let frage15 = document.getElementById("frage15");
+    let frage16 = document.getElementById("frage16");
+    let frage17 = document.getElementById("frage17");
+    let frage18 = document.getElementById("frage18");
+
+
+
+    // Reset Klassen
+    frage1.classList.remove("richtig","falsch");
+    frage2.classList.remove("richtig","falsch");
+    frage3.classList.remove("richtig","falsch");
+    frage4.classList.remove("richtig","falsch");
+    frage5.classList.remove("richtig","falsch");
+    frage6.classList.remove("richtig","falsch");
+    frage7.classList.remove("richtig","falsch");
+    frage8.classList.remove("richtig","falsch");
+    frage9.classList.remove("richtig","falsch");
+    frage10.classList.remove("richtig","falsch");
+    frage11.classList.remove("richtig","falsch");
+    frage12.classList.remove("richtig","falsch");
+    frage13.classList.remove("richtig","falsch");
+    frage14.classList.remove("richtig","falsch");
+    frage15.classList.remove("richtig","falsch");
+    frage16.classList.remove("richtig","falsch");
+    frage17.classList.remove("richtig","falsch");
+    frage18.classList.remove("richtig","falsch");
+
+
+    // FRAGE 1
+    if (q1?.value === "richtig") {
+        punkte++;
+        frage1.classList.add("richtig");
+    } else {
+        fehler++;
+        frage1.classList.add("falsch");
+    }
+
+    // FRAGE 2
+    if (q2?.value === "richtig") {
+        punkte++;
+        frage2.classList.add("richtig");
+    } else {
+        fehler++;
+        frage2.classList.add("falsch");
+    }
+
+    // FRAGE 3
+    if (q3?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+
+    // FRAGE 4
+    if (q4?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+    // FRAGE 5
+    if (q5?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+// FRAGE 6
+    if (q6?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+
+    // FRAGE 7
+    if (q7?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+
+    // FRAGE 8
+    if (q8?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+    // FRAGE 9
+    if (q9?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+
+    // FRAGE 10
+    if (q10?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+
+     // FRAGE 11
+    if (q11?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+
+     // FRAGE 12
+    if (q12?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+
+     // FRAGE 13
+    if (q13?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+
+     // FRAGE 14
+    if (q14?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+
+     // FRAGE 15
+    if (q15?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+
+     // FRAGE 16
+    if (q16?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+
+     // FRAGE 17
+    if (q17?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+
+     // FRAGE 18
+    if (q18?.value === "richtig") {
+        punkte++;
+        frage3.classList.add("richtig");
+    } else {
+        fehler++;
+        frage3.classList.add("falsch");
+    }
+
+   // Punkte speichern
+localStorage.setItem("punkte", punkte);
+localStorage.setItem("gesamt", 18);
+
+// Zur Auswertungsseite wechseln
+window.location.href = "./Auswertung.html";}
+
+</script>
+
+
+
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+
+    <div class="logo">
+        <img src="../bilder/logo_weiss.svg" alt="Logo">
+    </div>
+
+    <ul>
+        <li><a href="./Praktikum_HP.html">Start / Praktikum</a></li>
+        <li><a href="./Info.html">Informationen</a></li>
+        <li><a href="./Quiz.html" class="active">Quiz</a></li>
+        <li><a href="https://www.sparkasse-pforzheim-calw.de/de/home.html">Über uns</a></li>
+    </ul>
+
+</nav>
+
+<!-- QUIZ -->
+
+<div class="quiz-box">
+
+    <h2>Quiz - Sparkasse Wissenstest</h2>
+
+    <div class="frage" id="frage1">
+        <h3>1. Wie viele Kunden hat die Sparkasse?</h3>
+        <input type="radio" name="q1" value="falsch"> 100.000<br>
+        <input type="radio" name="q1" value="falsch"> 200.000<br>
+        <input type="radio" name="q1" value="richtig"> 330.000<br>
+    </div>
+
+    <div class="frage" id="frage2">
+        <h3>2. Wie alt ist die Sparkasse?</h3>
+        <input type="radio" name="q2" value="falsch"> 100 Jahre<br>
+        <input type="radio" name="q2" value="richtig"> 190 Jahre<br>
+        <input type="radio" name="q2" value="falsch"> 300 Jahre<br>
+    </div>
+
+    <div class="frage" id="frage3">
+        <h3>3. Wie viele Filialen gibt es?</h3>
+        <input type="radio" name="q3" value="falsch"> 40<br>
+        <input type="radio" name="q3" value="falsch"> 60<br>
+        <input type="radio" name="q3" value="richtig"> 80+<br>
+    </div>
+
+    <!-- FRAGE 4 -->
+<div class="frage" id="frage4">
+        <h3>4. Welche Besonderheit besitzt die Sparkasse Pforzheim Calw?</h3>
+        <input type="radio" name="q4" value="falsch">
+        Sie ist das älteste Institut Baden-Württembergs.<br>
+        <input type="radio" name="q4" value="richtig">
+         Sie ist gemessen an der Kundenzahl die größte Sparkasse in BW.<br>
+       <input type="radio" name="q4" value="falsch">
+       Sie konzentriert sich nur auf Immobilien.<br>
+</div>
+
+<div class="frage" id="frage5">
+    <h3>5. Wann finden Beratungsgespräche statt?</h3>
+    <input type="radio" name="q5" value="falsch">
+    Nur bis 16:30 Uhr.<br>
+    <input type="radio" name="q5" value="richtig">
+    Von 08:00 bis 20:00 Uhr nach Terminvereinbarung.<br>
+    <input type="radio" name="q5" value="falsch">
+    Nur vormittags.<br>
+</div>
+
+<div class="frage" id="frage6">
+    <h3>6. Wie viele regionale Geldautomaten gibt es?</h3>
+    <input type="radio" name="q6" value="falsch">
+    25.000<br>
+    <input type="radio" name="q6" value="falsch">
+    80<br>
+    <input type="radio" name="q6" value="richtig">
+    169<br>
+</div>
+
+<div class="frage" id="frage7">
+    <h3>7. Was macht das SCD?</h3>
+    <input type="radio" name="q7" value="falsch">
+    Strategische Datenbankplanung<br>
+    <input type="radio" name="q7" value="richtig">
+    Service-Dienstleistungen verwalten<br>
+    <input type="radio" name="q7" value="falsch">
+    Firmenkunden beraten<br>
+</div>
+
+<div class="frage" id="frage8">
+    <h3>8. Was bedeutet „pb“?</h3>
+    <input type="radio" name="q8" value="falsch">
+    Privates Beratungsgespräch<br>
+    <input type="radio" name="q8" value="richtig">
+    Persönlich bekannt<br>
+    <input type="radio" name="q8" value="falsch">
+    Postalischer Beleg<br>
+</div>
+
+<div class="frage" id="frage9">
+    <h3>9. Welche Abteilung bearbeitet Kredite?</h3>
+    <input type="radio" name="q9" value="falsch">
+    Immobilienabteilung<br>
+    <input type="radio" name="q9" value="richtig">
+    Service-Center Kredit (SCK)<br>
+    <input type="radio" name="q9" value="falsch">
+    SCD<br>
+</div>
+
+<div class="frage" id="frage10">
+    <h3>10. Welche Kennzeichnung schützt vertrauliche Post?</h3>
+    <input type="radio" name="q10" value="falsch">
+    Roter Stempel<br>
+    <input type="radio" name="q10" value="richtig">
+    „Persönlich“<br>
+    <input type="radio" name="q10" value="falsch">
+    Mobilfunknummer<br>
+</div>
+
+
+<div class="frage" id="frage11">
+<h3>11. Was gehört auf einen Hauspost-Umschlag?</h3>
+
+<input type="radio" name="q11" value="richtig">
+Datum, Absender-Filiale und Zielabteilung<br>
+
+<input type="radio" name="q11" value="falsch">
+Privatanschrift<br>
+
+<input type="radio" name="q11" value="falsch">
+Nur Kontonummer<br>
+</div>
+
+
+<div class="frage" id="frage12">
+<h3>12. Warum werden Mehrweg-Umschläge genutzt?</h3>
+
+<input type="radio" name="q12" value="falsch">
+Wegen Sonnenschutz<br>
+
+<input type="radio" name="q12" value="richtig">
+Für nachhaltigen Transport<br>
+
+<input type="radio" name="q12" value="falsch">
+Wegen Sortiermaschinen<br>
+</div>
+
+
+<div class="frage" id="frage13">
+<h3>13. Wie viele Stellen hat eine deutsche IBAN?</h3>
+
+<input type="radio" name="q13" value="falsch">
+20 Stellen<br>
+
+<input type="radio" name="q13" value="richtig">
+22 Stellen<br>
+
+<input type="radio" name="q13" value="falsch">
+18-24 Stellen<br>
+</div>
+
+
+<div class="frage" id="frage14">
+<h3>14. Wo befindet sich die BLZ in der IBAN?</h3>
+
+<input type="radio" name="q14" value="falsch">
+Direkt nach DE<br>
+
+<input type="radio" name="q14" value="richtig">
+Ab der 5. Stelle<br>
+
+<input type="radio" name="q14" value="falsch">
+Am Ende<br>
+</div>
+
+
+<div class="frage" id="frage15">
+<h3>15. Welche Funktion hat der BIC?</h3>
+
+<input type="radio" name="q15" value="falsch">
+Online-Banking Passwort<br>
+
+<input type="radio" name="q15" value="richtig">
+Internationale Identifikation der Bank<br>
+
+<input type="radio" name="q15" value="falsch">
+Gebührenanzeige<br>
+</div>
+
+
+<div class="frage" id="frage16">
+<h3>16. Wie fühlt sich echtes Euro-Notenpapier an?</h3>
+
+<input type="radio" name="q16" value="falsch">
+Glatt und wachsartig<br>
+
+<input type="radio" name="q16" value="richtig">
+Griffig und fest<br>
+
+<input type="radio" name="q16" value="falsch">
+Wie Seidenpapier<br>
+</div>
+
+
+<div class="frage" id="frage17">
+<h3>17. Was passiert beim Kippen eines echten Geldscheins?</h3>
+
+<input type="radio" name="q17" value="falsch">
+Seriennummer leuchtet<br>
+
+<input type="radio" name="q17" value="richtig">
+Lichtbalken bewegt sich und Farbe ändert sich<br>
+
+<input type="radio" name="q17" value="falsch">
+Wasserzeichen verschwindet<br>
+</div>
+
+
+<div class="frage" id="frage18">
+<h3>18. Was sieht man im Smaragdfenster?</h3>
+
+<input type="radio" name="q18" value="falsch">
+EZB-Logo<br>
+
+<input type="radio" name="q18" value="richtig">
+Porträt der Europa<br>
+
+<input type="radio" name="q18" value="falsch">
+Euro-Dollar Kurs<br>
+</div>
+
+
+    <button onclick="auswerten()">Auswerten</button>
+
+    
+
+<button onclick="window.location.href='./Praktikum_HP.html'"
+style="margin-left:10px;">
+    Zurück zum Start
+</button>
+
+    <p id="ergebnis"></p>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 Sparkasse Pforzheim Calw | Praktikanten Projekt</p>
+</footer>
+
+</body>
+</html>

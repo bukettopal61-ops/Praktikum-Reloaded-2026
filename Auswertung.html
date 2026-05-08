@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auswertung / Sparkasse PF CW</title>
+<link rel="icon" type="image/png" href="../bilder/logo_titel.webp">
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* NAV */
+nav {
+    background-color: #d60000;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background-color: white;
+    transition: 0.3s;
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+.logo img {
+    height: 150px;
+}
+
+/* AUSWERTUNGS BOX */
+.auswertung-box {
+    background: white;
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.auswertung-box h2 {
+    color: #d60000;
+    margin-bottom: 20px;
+}
+
+.ergebnis {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.zeit {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.danke {
+    font-size: 22px;
+    color: green;
+    margin-top: 30px;
+}
+
+/* BUTTON */
+button {
+    background: #d60000;
+    color: white;
+    padding: 14px 24px;
+    border: none;
+    margin-top: 30px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+button:hover {
+    background: darkred;
+}
+
+/* FOOTER */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+</style>
+
+<script>
+
+window.onload = function() {
+
+    let punktzahl = localStorage.getItem("punkte");
+    let gesamt = localStorage.getItem("gesamt");
+
+    document.getElementById("punkte").innerHTML =
+        punktzahl + " / " + gesamt + " Punkte";
+}
+
+function quizWiederholen() {
+
+    // Speicher löschen
+    localStorage.clear();
+
+    // Zur Quizseite zurück
+    window.location.href = "./Quiz.html";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+
+    <div class="logo">
+        <img src="../bilder/logo_weiss.svg" alt="Logo">
+    </div>
+
+    <ul>
+        <li><a href="./Praktikum_HP.html">Start / Praktikum</a></li>
+        <li><a href="./Info.html">Informationen</a></li>
+        <li><a href="./Quiz.html">Quiz</a></li>
+        <li><a href="./Auswertung.html" class="active">Auswertung</a></li>
+        <li>
+            <a href="https://www.sparkasse-pforzheim-calw.de/de/home.html">
+                Über uns
+            </a>
+        </li>
+    </ul>
+
+</nav>
+
+<!-- AUSWERTUNG -->
+
+<div class="auswertung-box">
+
+    <h2>Quiz Auswertung</h2>
+
+    <div class="ergebnis">
+        Erreichte Punktzahl:
+        <p id="punkte"></p>
+    </div>
+
+    <div class="zeit">
+        Benötigte Zeit:
+        <p id="zeit"></p>
+    </div>
+
+    <div class="danke">
+        Danke für die Teilnahme!
+    </div>
+
+    <div style="margin-top: 30px;">
+
+    <button onclick="quizWiederholen()">
+        Quiz wiederholen
+    </button>
+
+    <button 
+        onclick="window.location.href='./Praktikum_HP.html'"
+        style="margin-left: 10px;">
+        Zurück zum Start
+    </button>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 Sparkasse Pforzheim Calw | Praktikanten Projekt</p>
+</footer>
+
+</body>
+</html>

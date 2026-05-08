@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praktikum Reloaded / Sparkasse PF CW</title>
+    <link rel="icon" type="image/png" href="../bilder/logo_titel.webp">
+
+
+
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+
+
+nav {
+    background-color: red;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background-color: white;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+
+nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+}
+
+
+.container-box {
+    max-width: 1050px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.container-box img {
+    width: 100%;
+    max-height: 1000px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+
+.logo img {
+    height: 150px;   /* Größe des Logos */
+    width: auto;    /* Seitenverhältnis beibehalten */
+}
+
+
+
+h1 {
+    margin-top: 20px;
+    color: #333;
+}
+
+p {
+    color: #555;
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+
+.btn-start {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-start:hover {
+    background-color: darkred;
+}
+
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+
+</style>
+</head>
+
+
+
+
+
+
+
+
+<body>
+
+<!-- Nav -->
+<nav>
+    <div class="logo"> 
+         <img src="../bilder/logo_weiss.svg" alt="Logo">  
+    </div>
+    <ul>
+        <li><a href="./Praktikum_HP.html" class="active">Start / Praktikum</a></li>
+        <li><a href="https://www.sparkasse-pforzheim-calw.de/de/home.html">Über uns</a></li>
+    </ul>
+</nav>
+
+<!-- Inhalt -->
+<div class="container-box">
+    <!-- Bild aus einem anderen Ordner -->
+    <img src="../bilder/turm2.jpg" alt="Turm">
+
+    <h1>Herzlich Willkommen!</h1>
+    <p>Hier kannst du dein Wissen über die Sparkasse Pforzheim Calw erweitern, 
+        <br>um ein Profi mit &#10084;&#65039; zu werden.</p>
+
+    <!-- Button führt zur anderen HTML-Seite im selben Ordner -->
+    <button class="btn-start" onclick="window.location.href='./Info.html'">
+        <b>Start</b>
+    </button>
+</div>
+
+
+
+<!-- FOOTER -->
+
+
+
+</body>
+</html>
